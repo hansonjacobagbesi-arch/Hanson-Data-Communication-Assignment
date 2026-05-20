@@ -1,0 +1,617 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Communication Assignment</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f4f7fb;
+      color:#222;
+      line-height:1.7;
+    }
+
+    header{
+      background:linear-gradient(135deg,#0d47a1,#1976d2);
+      color:white;
+      padding:20px 50px;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:1.6rem;
+      font-weight:700;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:20px;
+      list-style:none;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#ffeb3b;
+    }
+
+    .hero{
+      min-height:90vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      background:
+      linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)),
+      url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1400&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+      color:white;
+      padding:20px;
+    }
+
+    .hero-content{
+      max-width:800px;
+    }
+
+    .hero h1{
+      font-size:3.5rem;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      font-size:1.2rem;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:12px 25px;
+      background:#ff9800;
+      color:white;
+      text-decoration:none;
+      border-radius:8px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#e68900;
+      transform:translateY(-2px);
+    }
+
+    section{
+      padding:80px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+      font-size:2.5rem;
+      color:#0d47a1;
+    }
+
+    .about-container{
+      display:grid;
+      grid-template-columns:1fr 2fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .about-container img{
+      width:100%;
+      border-radius:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .card-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      padding:30px;
+      border-radius:16px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+    .card h3{
+      color:#1565c0;
+      margin-bottom:15px;
+    }
+
+    .telegraph-diagram{
+      background:white;
+      padding:40px;
+      border-radius:20px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.1);
+      overflow-x:auto;
+    }
+
+    .diagram{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+      margin-top:20px;
+    }
+
+    .box{
+      background:#1976d2;
+      color:white;
+      padding:20px 30px;
+      border-radius:12px;
+      font-weight:bold;
+      min-width:160px;
+      text-align:center;
+    }
+
+    .arrow{
+      font-size:2rem;
+      color:#1976d2;
+      font-weight:bold;
+    }
+
+    iframe{
+      width:100%;
+      height:450px;
+      border:none;
+      border-radius:16px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .pdf-container{
+      position:relative;
+      width:100%;
+      padding-top:75%; /* 4:3 aspect ratio */
+    }
+
+    .pdf-embed{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      border:none;
+      border-radius:16px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .video-container{
+      position:relative;
+      width:100%;
+      padding-top:56.25%; /* 16:9 aspect ratio */
+      max-width:900px;
+      margin:auto;
+    }
+
+    .video-embed{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      border:none;
+      border-radius:16px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .resources-links{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+      align-items:center;
+    }
+
+    .resources-links a{
+      text-decoration:none;
+      background:#1565c0;
+      color:white;
+      padding:14px 24px;
+      border-radius:10px;
+      width:320px;
+      text-align:center;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    .resources-links a:hover{
+      background:#0d47a1;
+    }
+
+    footer{
+      background:#0d47a1;
+      color:white;
+      text-align:center;
+      padding:25px;
+      margin-top:40px;
+    }
+
+    @media (max-width:768px){
+
+      header{
+        padding:20px;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero h1{
+        font-size:2.5rem;
+      }
+
+      .about-container{
+        grid-template-columns:1fr;
+      }
+
+      iframe{
+        height:250px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+
+      <div class="logo">
+        Data Communication Assignment
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#topics">Topics Studied</a></li>
+        <li><a href="#telegraph">Telegraph Diagram</a></li>
+        <li><a href="#inspiration">Inspiration</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Data Communication Summary</h1>
+
+      <p>
+        A complete overview of everything I have studied in Data Communication,
+        including networking concepts, transmission systems, communication models,
+        telegraph technology, and internet communication.
+      </p>
+
+      <a href="#topics" class="btn">
+        Explore My Learning
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT SECTION -->
+
+  <section id="about">
+
+    <h2 class="section-title">
+      About Me
+    </h2>
+
+    <div class="about-container">
+
+      <!-- YOUR IMAGE -->
+      <img src="photo_2026-05-20_20-43-04.jpg" alt="Hanson Jacob Agbesi">
+
+      <div>
+
+        <h2>Hanson Jacob Agbesi</h2>
+
+        <h3>
+          Student ID: PUIT/24210048
+        </h3>
+
+        <p>
+          I am a passionate technology student with strong interest in networking,
+          communication systems, cybersecurity, and web development.
+          During this course, I studied how data is transmitted across networks,
+          communication protocols, transmission media, and the evolution of
+          telecommunication systems.
+        </p>
+
+        <br>
+
+        <p>
+          I enjoy building websites, learning modern technologies,
+          and exploring how communication systems connect the world
+          through digital infrastructure.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TOPICS SECTION -->
+
+  <section id="topics">
+
+    <h2 class="section-title">
+      Topics Studied in Data Communication
+    </h2>
+
+    <div class="card-grid">
+
+      <div class="card">
+        <h3>Communication Models</h3>
+        <p>
+          Learned about sender, receiver, medium, protocols,
+          encoding, decoding, and communication channels used
+          in modern networks.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Transmission Media</h3>
+        <p>
+          Studied guided and unguided media including
+          fiber optics, twisted pair cables, radio waves,
+          microwave systems, and satellite communication.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Network Topologies</h3>
+        <p>
+          Explored bus, star, ring, mesh, and hybrid topologies
+          and their advantages in computer communication systems.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Protocols & Standards</h3>
+        <p>
+          Learned TCP/IP, HTTP, FTP, SMTP, DNS,
+          and OSI reference model layers used for internet communication.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Data Transmission</h3>
+        <p>
+          Understood simplex, half duplex, and full duplex
+          transmission modes, as well as analog and digital communication.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Network Security</h3>
+        <p>
+          Learned the importance of encryption, firewalls,
+          authentication, cybersecurity threats,
+          and secure communication systems.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TELEGRAPH SECTION -->
+
+  <section id="telegraph">
+
+    <h2 class="section-title">
+      Telegraph Communication Diagram
+    </h2>
+
+    <div class="telegraph-diagram">
+
+      <h3 style="text-align:center; margin-bottom:20px; color:#1565c0;">
+        Basic Telegraph Communication System
+      </h3>
+
+      <div class="diagram">
+
+        <div class="box">Sender</div>
+
+        <div class="arrow">➜</div>
+
+        <div class="box">Telegraph Key</div>
+
+        <div class="arrow">➜</div>
+
+        <div class="box">Transmission Wire</div>
+
+        <div class="arrow">➜</div>
+
+        <div class="box">Receiver</div>
+
+      </div>
+
+      <p style="margin-top:30px; text-align:center;">
+        The telegraph system was one of the earliest forms
+        of long-distance electronic communication.
+        It used electrical signals to transmit coded
+        messages over wires.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- INSPIRATION SECTION -->
+
+  <section id="inspiration">
+
+    <h2 class="section-title">
+      What Inspires Me
+    </h2>
+
+    <div class="card">
+
+      <p>
+        I am inspired by the rapid growth of technology
+        and how communication systems connect billions
+        of people worldwide.
+      </p>
+
+      <br>
+
+      <p>
+        My dream is to become a skilled network engineer
+        and web developer who builds innovative digital
+        solutions that improve communication and access
+        to information.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- VIDEO SECTION -->
+
+  <section id="video">
+
+    <h2 class="section-title">
+      Educational Video
+    </h2>
+
+
+    <div class="video-container">
+
+      <iframe
+        class="video-embed"
+        src="https://www.youtube.com/embed/579tFNgIogw"
+        title="YouTube video player"
+        frameborder="0"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+  </section>
+
+  <!-- RESOURCES SECTION -->
+
+  <!-- ASSIGNMENT (EMBEDDED PDF) -->
+
+  <section id="assignment">
+
+    <h2 class="section-title">
+      Assignment (Embedded)
+    </h2>
+
+    <div class="pdf-container" style="max-width:900px; margin:auto;">
+      <iframe class="pdf-embed"
+        src="JACOB%20HANSON%20AGBESI%20_%20PUIT_24210048.pdf"
+        title="Assignment PDF"
+        frameborder="0">
+      </iframe>
+    </div>
+
+  </section>
+
+  <section id="resources">
+
+    <h2 class="section-title">
+      Resources 
+    </h2>
+<section id="telegraph-video">
+
+    <h2 class="section-title">
+      Telegraph Video
+    </h2>
+
+    <div class="video-container">
+
+      <iframe
+        class="video-embed"
+        src="https://www.youtube.com/embed/1r2eOpkBTOo"
+        title="Telegraph video"
+        frameborder="0"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+  </section>
+
+    <div class="resources-links">
+
+
+    </div>
+
+  </section>
+  <footer>
+
+  <!-- TELEGRAPH VIDEO (below Resources) -->
+
+  
+  <footer>
+
+    <p>
+      © 2026 Data Communication Assignment |
+      Designed by Hanson Jacob Agbesi
+    </p>
+
+  </footer>
+
+</body>
+</html>
+
